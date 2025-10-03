@@ -616,6 +616,9 @@
     </script>
 
     @stack('scripts')
+
+    <!-- WhatsApp Floating Button -->
+    <x-whatsapp-float />
 </body>
 
 </html>
