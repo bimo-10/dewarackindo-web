@@ -1,0 +1,142 @@
+/* Performance Optimizations */
+
+/* Lazy Loading Images */
+img[loading="lazy"] {
+    transition: opacity 0.3s ease-in-out;
+}
+
+img[loading="lazy"]:not([src]) {
+    opacity: 0;
+}
+
+/* Critical CSS - Above the fold styles */
+.hero-section {
+    background-attachment: scroll; /* Better performance than fixed on mobile */
+}
+
+@media (min-width: 768px) {
+    .hero-section {
+        background-attachment: fixed;
+    }
+}
+
+/* Optimize font loading */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2")
+        format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+        U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212,
+        U+2215, U+FEFF, U+FFFD;
+}
+
+/* Reduce paint and layout */
+.btn {
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.btn:hover {
+    transform: translateZ(0);
+}
+
+/* Optimize animations */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Preload critical resources */
+.preload-critical {
+    content: "";
+    display: none;
+    background-image: url("/images/minimarket.jpg"),
+        url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTMuMDkgOC4yNkwyMCA5TDEzLjA5IDE1Ljc0TDEyIDIyTDEwLjkxIDE1Ljc0TDQgOUwxMC45MSA4LjI2TDEyIDJaIiBmaWxsPSIjRkZENzAwIi8+Cjwvc3ZnPgo=");
+}
+
+/* Optimize scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Container queries for better responsive design */
+@container (min-width: 768px) {
+    .container-responsive {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Critical path CSS */
+.above-fold {
+    contain: layout style paint;
+}
+
+/* Intersection Observer optimization */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Optimize background images */
+.hero-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+    .hero-bg {
+        background-attachment: scroll;
+        background-size: cover;
+    }
+}
+
+/* WebP support with fallback */
+.webp .hero-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("/images/minimarket.webp");
+}
+
+.no-webp .hero-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("/images/minimarket.jpg");
+}
+
+/* Resource hints */
+.dns-prefetch::before {
+    content: "";
+    display: none;
+    background-image: url("//fonts.googleapis.com");
+}
+
+/* Optimize third-party scripts */
+.async-load {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.async-load.loaded {
+    opacity: 1;
+}

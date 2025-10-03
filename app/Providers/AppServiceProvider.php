@@ -11,7 +11,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Register SeoService as singleton
+        $this->app->singleton(\App\Services\SeoService::class, function ($app) {
+            return new \App\Services\SeoService();
+        });
     }
 
     /**

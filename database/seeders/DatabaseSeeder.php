@@ -13,11 +13,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Jalankan semua seeder dalam urutan yang benar
+        $this->call([
+            CategorySeeder::class,
+            ProductSeeder::class,
+            ProjectSeeder::class,
+            BlogPostSeeder::class,
+            TestimonialSeeder::class,
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Buat admin user
+        User::create([
+            'name' => 'Admin Dewa Rackindo',
+            'email' => 'admin@dewarackindo.com',
+            'password' => bcrypt('admin123'),
         ]);
     }
 }

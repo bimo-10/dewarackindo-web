@@ -1,2 +1,33 @@
 User-agent: *
-Disallow:
+Allow: /
+
+# Sitemap
+Sitemap: https://dewarackindo.com/sitemap.xml
+
+# Crawl delay for better server performance
+Crawl-delay: 1
+
+# Block unnecessary directories
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /storage/
+Disallow: /vendor/
+Disallow: /*.json$
+Disallow: /*.xml$
+Disallow: /*?print*
+Disallow: /*?pdf*
+
+# Allow important files
+Allow: /sitemap.xml
+Allow: /images/
+Allow: /css/
+Allow: /js/
+
+# Block common bot traps
+Disallow: /trap/
+Disallow: /honeypot/
+Disallow: /wp-admin/
+Disallow: /wp-content/
+
+# Host specification
+Host: https://dewarackindo.com
